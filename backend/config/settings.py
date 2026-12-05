@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
     "drf_spectacular",
+    "anymail",
     # Local apps
     "apps.common.apps.CommonConfig",
     "apps.accounts.apps.AccountsConfig",
@@ -204,3 +205,6 @@ EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = config(
     "DEFAULT_FROM_EMAIL", default="InterviewPrep <noreply@interviewprep.local>"
 )
+ANYMAIL = {
+    "BREVO_API_KEY": config("BREVO_API_KEY", default=""),
+}
