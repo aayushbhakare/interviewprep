@@ -859,7 +859,7 @@ export default function LandingPage() {
                   Mixed Recruitment Process
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                  Simulates a sequential multi-stage hiring pipeline. Freshers face Aptitude (60% cutoff) $\rightarrow$ Tech 1 $\rightarrow$ Tech 2 $\rightarrow$ HR. Experienced candidates face multi-round tech and leadership screens.
+                  Simulates a sequential multi-stage hiring pipeline. Freshers face Aptitude (60% cutoff) → Tech 1 → Tech 2 → HR. Experienced candidates face multi-round tech and leadership screens.
                 </p>
                 <ul className="space-y-2 text-xs text-slate-700">
                   <li className="flex items-center gap-1.5">
