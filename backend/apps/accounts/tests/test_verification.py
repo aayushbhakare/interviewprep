@@ -140,3 +140,19 @@ def test_resend_verification_cooldown():
     assert response.status_code == 400
     data = response.json()
     assert "wait" in str(data).lower()
+
+
+@pytest.mark.django_db
+def test_otp_emails_include_html_template(mailoutbox):
+    from apps.accounts.services import email_service
+
+    assert email_service.send_verification_email("htmltest@example.com", "654321") is True
+    assert len(mailoutbox) == 1
+    msg = mailoutbox[0]
+    assert "654321" in msg.body
+    assert len(msg.alternatives) == 1
+    html_content, mimetype = msg.alternatives[0]
+    assert mimetype == "text/html"
+    assert "654321" in html_content
+    assert "InterviewPrep" in html_content
+
